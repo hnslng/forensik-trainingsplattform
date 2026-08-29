@@ -1,11 +1,3 @@
-<h2 class="section-title"><span class="number">15.2</span> Capture starten &ndash; Verkehr mitschneiden</h2><div class="code-block"><div class="code-header"><span class="lang">BASH</span><button class="copy-btn">Kopieren</button></div><pre><code># Grafische Oberfl&auml;che (lokal)
-sudo wireshark
-
-# Kommandozeile: Interface eth0 mitschneiden
-sudo tshark -i eth0
-
-# Nur 100 Pakete aufzeichnen
+<h2 class="section-title"><span class="number">15.2</span> Capture starten: Nicht sofort alles mitschneiden</h2><p>Ein Mitschnitt ist nur dann hilfreich, wenn du wei&szlig;t, <strong>welches Interface</strong> und <strong>welchen Zeitraum</strong> du beobachten willst.</p><div class="callout callout-tip"><div class="callout-header">&#128269; Gute Capture-Frage</div><p>Was m&ouml;chte ich sehen: den Moment eines DNS-Lookups, einen fehlgeschlagenen Webaufruf oder einen kurzen Verbindungsaufbau? Erst diese Frage macht den Mitschnitt sinnvoll.</p></div><div class="code-block"><div class="code-header"><span class="lang">BASH</span><button class="copy-btn">Kopieren</button></div><pre><code>sudo tshark -i eth0
 sudo tshark -i eth0 -c 100
-
-# In Datei speichern (sp&auml;ter analysieren)
-sudo tshark -i eth0 -w capture.pcap -c 500</code></pre></div><p><strong>PCAP</strong> (Packet Capture) = Das Standard-Dateiformat f&uuml;r mitgeschnittenen Verkehr. Kann in Wireshark ge&ouml;ffnet werden.</p>
+sudo tshark -i eth0 -w capture.pcap -c 500</code></pre></div><div class="callout callout-info"><div class="callout-header">&#9432; PCAP</div><p>Eine <span class="inline-code">.pcap</span>-Datei ist ein gespeicherter Mitschnitt. Das ist besonders n&uuml;tzlich, wenn du den Verkehr sp&auml;ter in Ruhe oder gemeinsam mit anderen auswerten willst.</p></div>

@@ -1,12 +1,6 @@
-<h2 class="section-title"><span class="number">7.4</span> DNS-Tools im Terminal</h2><div class="code-block"><div class="code-header"><span class="lang">BASH</span><button class="copy-btn">Kopieren</button></div><pre><code># Einfache Abfrage (Anf&auml;nger-freundlich)
-nslookup example.com
-
-# Detaillierte Abfrage mit dig
-dig example.com A              # IPv4-Adresse
-dig example.com AAAA           # IPv6-Adresse
-dig example.com MX             # Mail-Server
-dig example.com NS             # Nameserver
-dig -x 93.184.216.34           # Reverse-Lookup (IP &rarr; Name)
-dig @8.8.8.8 example.com       # Spezifischen DNS-Server fragen
-dig +short example.com         # Nur die IP, ohne Header
-dig +trace example.com         # Den gesamten Aufl&ouml;sungsweg zeigen</code></pre></div><p><strong>dig vs nslookup:</strong></p><ul><li><span class="inline-code">nslookup</span> = einfach, gut f&uuml;r Quick-Checks</li><li><span class="inline-code">dig</span> = detailliert, zeigt den kompletten DNS-Response mit Header und Metadaten</li></ul>
+<h2 class="section-title"><span class="number">7.4</span> DNS-Tools im Terminal: Welche Frage beantwortet welches Tool?</h2><p>Bei DNS-Tools hilft wieder die Denkweise in Fragen: Will ich nur kurz pr&uuml;fen, ob ein Name aufl&ouml;sbar ist, oder m&ouml;chte ich die komplette Antwort analysieren?</p><div class="code-block"><div class="code-header"><span class="lang">BASH</span><button class="copy-btn">Kopieren</button></div><pre><code>nslookup example.com
+dig example.com A
+dig example.com MX
+dig -x 93.184.216.34
+dig +short example.com
+dig +trace example.com</code></pre></div><ul><li><span class="inline-code">nslookup</span> eignet sich f&uuml;r schnelle Basisfragen.</li><li><span class="inline-code">dig</span> ist besser, wenn du genau sehen willst, welche Antwort geliefert wurde.</li><li><span class="inline-code">+short</span> reduziert auf das Wesentliche.</li><li><span class="inline-code">+trace</span> hilft, den Weg der Aufl&ouml;sung sichtbar zu machen.</li></ul><div class="callout callout-tip"><div class="callout-header">&#128187; Praxistipp</div><p>F&uuml;r den ersten Check reicht oft <span class="inline-code">nslookup</span> oder <span class="inline-code">dig +short</span>. Wenn etwas merkw&uuml;rdig aussieht, gehst du mit <span class="inline-code">dig</span> ins Detail.</p></div>

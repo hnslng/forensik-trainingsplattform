@@ -1,8 +1,3 @@
-<h2 class="section-title"><span class="number">4.4</span> SLAAC &ndash; Automatische Konfiguration</h2><p>Eines der besten Features von IPv6: <strong>SLAAC</strong> (Stateless Address Autoconfiguration). Ger&auml;te konfigurieren sich selbst &ndash; kein DHCP-Server n&ouml;tig!</p><p><strong>Ablauf:</strong></p><ol><li>Ger&auml;t erzeugt sich eine Link-Local-Adresse (<span class="inline-code">fe80::...</span>)</li><li>Router sendet <strong>Router Advertisements</strong> (RA) mit dem Netzwerkpr&auml;fix</li><li>Ger&auml;t kombiniert Pr&auml;fix + eigene Interface-ID &rarr; fertige globale IPv6-Adresse</li></ol><div class="code-block"><div class="code-header"><span class="lang">BASH</span><button class="copy-btn">Kopieren</button></div><pre><code># Im Simulator: Interface-Adressen anzeigen
-ip addr show
-
-# Loopback testen (simulierter Ersatz fuer ping6 ::1)
-ping -c 2 localhost
-
-# Routing anzeigen
-ip route show</code></pre></div>
+<h2 class="section-title"><span class="number">4.4</span> SLAAC: Warum sich IPv6-Ger&auml;te oft selbst konfigurieren k&ouml;nnen</h2><p><strong>SLAAC</strong> steht f&uuml;r Stateless Address Autoconfiguration. Dahinter steckt die Idee, dass ein Ger&auml;t viele Netzwerkinformationen selbst aufbauen kann, ohne auf klassische zentrale Vergabe angewiesen zu sein.</p><ol><li>Das Ger&auml;t erzeugt lokal eine Link-Local-Adresse.</li><li>Ein Router liefert per Router Advertisement ein Netzpr&auml;fix.</li><li>Das Ger&auml;t kombiniert diese Informationen zu einer nutzbaren Adresse.</li></ol><div class="callout callout-tip"><div class="callout-header">&#9881; Warum das stark ist</div><p>IPv6 bringt dadurch viel Eigenst&auml;ndigkeit ins Netz. Das reduziert manuellen Konfigurationsaufwand und macht den ersten Start oft einfacher als bei klassischer IPv4-Denke.</p></div><div class="code-block"><div class="code-header"><span class="lang">BASH</span><button class="copy-btn">Kopieren</button></div><pre><code>ip addr show
+ip route show
+ping -c 2 localhost</code></pre></div>

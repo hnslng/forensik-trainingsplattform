@@ -1,11 +1,3 @@
-<h2 class="section-title"><span class="number">12.1</span> ip &ndash; Das Schweizer Taschenmesser</h2><p><strong>ip</strong> ist der moderne Ersatz f&uuml;r <span class="inline-code">ifconfig</span>. Zeigt und konfiguriert Netzwerk-Interfaces, Adressen und Routen.</p><div class="code-block"><div class="code-header"><span class="lang">BASH</span><button class="copy-btn">Kopieren</button></div><pre><code># Alle Interfaces anzeigen
-ip addr show
-
-# Nur ein Interface
-ip addr show eth0
-
-# Routing-Tabelle
+<h2 class="section-title"><span class="number">12.1</span> <span class="inline-code">ip</span>: Das Grundwerkzeug f&uuml;r Netzfragen</h2><p>Wenn du nur einen Befehl f&uuml;r den Einstieg in die Netzdiagnose behalten m&ouml;chtest, dann ist es meist <span class="inline-code">ip</span>. Er beantwortet mehrere Grundfragen auf einmal.</p><div class="callout callout-tip"><div class="callout-header">&#128295; Denk in Fragen</div><p><span class="inline-code">ip addr</span> beantwortet: Welche Interfaces habe ich und welche Adresse tragen sie? <span class="inline-code">ip route</span> beantwortet: Welchen Weg nimmt ein Paket? <span class="inline-code">ip neigh</span> beantwortet: Welchen lokalen Nachbarn kenne ich schon?</p></div><div class="code-block"><div class="code-header"><span class="lang">BASH</span><button class="copy-btn">Kopieren</button></div><pre><code>ip addr show
 ip route show
-
-# ARP-Tabelle (Nachbarn)
-ip neigh show</code></pre></div><blockquote><p><strong>Tipp:</strong> <span class="inline-code">ip a</span> = Kurzform f&uuml;r <span class="inline-code">ip addr show</span>. <span class="inline-code">ip r</span> = Kurzform f&uuml;r <span class="inline-code">ip route show</span>. Interface-Status-Operationen wie <span class="inline-code">ip link set ...</span> sind im Realbetrieb relevant, aber nicht Teil der Simulator-Befehle.</p></blockquote>
+ip neigh show</code></pre></div><div class="callout callout-info"><div class="callout-header">&#9432; Warum das didaktisch stark ist</div><p>Mit diesen drei Varianten deckst du die wichtigsten Ebenen f&uuml;r den Start ab: eigene Adresse, Weg nach drau&szlig;en und lokale Nachbarschaft. Mehr Struktur brauchst du f&uuml;r viele F&auml;lle am Anfang nicht.</p></div>

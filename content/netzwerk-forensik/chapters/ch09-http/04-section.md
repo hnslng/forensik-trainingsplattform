@@ -1,14 +1,4 @@
-<h2 class="section-title"><span class="number">9.4</span> Praktische curl-Befehle</h2><p><strong>curl</strong> ist dein Schweizer Taschenmesser f&uuml;r HTTP:</p><div class="code-block"><div class="code-header"><span class="lang">BASH</span><button class="copy-btn">Kopieren</button></div><pre><code># Nur Header anzeigen (schneller &Uuml;berblick)
-curl -I https://example.com
-
-# Voller Request mit Request- und Response-Headern
+<h2 class="section-title"><span class="number">9.4</span> <span class="inline-code">curl</span> in der Praxis: Unsichtbare Browser-Schritte sichtbar machen</h2><p><span class="inline-code">curl</span> ist f&uuml;r HTTP-Analyse so wertvoll, weil du damit den Dialog zwischen Client und Server ohne Browser-Oberfl&auml;che betrachten kannst.</p><div class="code-block"><div class="code-header"><span class="lang">BASH</span><button class="copy-btn">Kopieren</button></div><pre><code>curl -I https://example.com
 curl -v http://example.com
-
-# Nur den Statuscode extrahieren
 curl -o /dev/null -s -w "%{http_code}\n" https://example.com
-
-# POST-Request (z.B. f&uuml;r APIs)
-curl -X POST -d "user=byte&pass=secret" http://example.com/login
-
-# Zertifikat einer HTTPS-Seite pr&uuml;fen
-openssl s_client -connect example.com:443 -brief</code></pre></div><div class="table-container"><table><thead><tr><th>Parameter</th><th>Bedeutung</th></tr></thead><tbody><tr><td><span class="inline-code">-I</span></td><td>Nur Header abrufen (HEAD-Request)</td></tr><tr><td><span class="inline-code">-v</span></td><td>Verbose &ndash; zeigt alles</td></tr><tr><td><span class="inline-code">-o /dev/null</span></td><td>Output verwerfen</td></tr><tr><td><span class="inline-code">-s</span></td><td>Silent &ndash; kein Progress-Bar</td></tr><tr><td><span class="inline-code">-w "%{http_code}"</span></td><td>Custom Format (hier: Statuscode)</td></tr><tr><td><span class="inline-code">-X POST</span></td><td>HTTP-Methode &auml;ndern</td></tr><tr><td><span class="inline-code">-d "data"</span></td><td>Daten mitsenden</td></tr></tbody></table></div>
+curl -X POST -d "user=byte&pass=secret" http://example.com/login</code></pre></div><div class="table-container"><table><thead><tr><th>Variante</th><th>Wof&uuml;r sie gut ist</th></tr></thead><tbody><tr><td><span class="inline-code">-I</span></td><td>Nur Header und Status sehen</td></tr><tr><td><span class="inline-code">-v</span></td><td>Request und Response sichtbar machen</td></tr><tr><td><span class="inline-code">-w "%{http_code}"</span></td><td>Nur den Statuscode extrahieren</td></tr><tr><td><span class="inline-code">-X POST</span> mit <span class="inline-code">-d</span></td><td>Schreibende Requests testen</td></tr></tbody></table></div><div class="callout callout-info"><div class="callout-header">&#9432; Großer Lerngewinn</div><p>Mit <span class="inline-code">curl</span> lernst du, Webprobleme nicht nur als Browserfehler, sondern als nachvollziehbare Protokollvorg&auml;nge zu sehen.</p></div>
